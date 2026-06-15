@@ -68,11 +68,17 @@ export default function Footer() {
             <h4 style={{ color: '#D4AF37', fontSize: '0.8rem', fontWeight: 700, letterSpacing: 1.5, textTransform: 'uppercase', marginBottom: '1rem' }}>
               Franquicias
             </h4>
-            {['Yu-Gi-Oh!', 'Pokémon TCG', 'Magic: The Gathering', 'Digimon TCG', 'Cardfight!! Vanguard'].map(g => (
-              <div key={g} style={{ marginBottom: '0.5rem' }}>
-                <a href={`${CATALOG}?game=${g.split(':')[0].toUpperCase().replace(/[^A-Z]/g,'').replace('YUGIOH','YUGIOH').replace('POKEMONTCG','POKEMON').replace('MAGICTHEGATHERING','MAGIC').replace('DIGIMON','DIGIMON').replace('CARDFIGHTVANGUARD','CARDFIGHT')}`}
+            {[
+              { label: 'Yu-Gi-Oh!',            game: 'YUGIOH' },
+              { label: 'Pokémon TCG',           game: 'POKEMON' },
+              { label: 'Magic: The Gathering',  game: 'MAGIC' },
+              { label: 'Digimon TCG',           game: 'DIGIMON' },
+              { label: 'Cardfight!! Vanguard',  game: 'CARDFIGHT' },
+            ].map(f => (
+              <div key={f.game} style={{ marginBottom: '0.5rem' }}>
+                <a href={`${CATALOG}?game=${f.game}`}
                    style={{ color: 'rgba(232,234,246,0.6)', fontSize: '0.88rem' }}>
-                  {g}
+                  {f.label}
                 </a>
               </div>
             ))}
